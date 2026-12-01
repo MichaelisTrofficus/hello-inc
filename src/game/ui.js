@@ -10,7 +10,7 @@ const CSS = `
   background:var(--bg);color:var(--text);font-family:'JetBrains Mono',ui-monospace,monospace;min-height:100vh;box-sizing:border-box;padding:18px 22px;display:flex;flex-direction:column;gap:14px}
 .hi-root *{box-sizing:border-box}
 .hi-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.hi-brand{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:30px;color:var(--amber);letter-spacing:1px;line-height:1}
+.hi-brand{font-family:'Press Start 2P',monospace;font-weight:400;font-size:22px;color:var(--amber);line-height:1.1}
 .hi-sub{font-size:12px;color:var(--muted);margin-top:4px}
 .hi-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hi-form label{font-size:12px;color:var(--muted)}
@@ -25,7 +25,7 @@ const CSS = `
 .hi-btn.pulse:not(:disabled){animation:hipulse 1s steps(2) infinite}
 @keyframes hipulse{50%{background:#fff3c4}}
 .hi-clock{text-align:right}
-.hi-clock b{font-family:'Pixelify Sans',monospace;font-size:22px;display:block}
+.hi-clock b{font-family:'Press Start 2P',monospace;font-weight:400;font-size:16px;line-height:1.3;display:block}
 .hi-clock span{font-size:11px;color:var(--muted)}
 .hi-main{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
 .hi-stage{flex:999 1 640px;min-width:0;background:var(--panel);border:2px solid var(--line);padding:10px}
@@ -36,16 +36,16 @@ const CSS = `
 .hi-final{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(12,13,18,.72)}
 .hi-final.on{display:flex}
 .hi-card{background:#f4efe3;color:#141414;border:4px solid #141414;box-shadow:8px 8px 0 #141414;padding:22px 26px;max-width:440px;text-align:center}
-.hi-card h2{font-family:'Pixelify Sans',monospace;font-size:28px;margin:0 0 10px}
-.hi-card .big{font-family:'Pixelify Sans',monospace;font-size:40px;margin:10px 0;color:#7a1f1f}
+.hi-card h2{font-family:'Press Start 2P',monospace;font-weight:400;font-size:19px;line-height:1.3;margin:0 0 10px}
+.hi-card .big{font-family:'Press Start 2P',monospace;font-weight:400;font-size:30px;margin:14px 0;color:#7a1f1f}
 .hi-card p{margin:6px 0;font-size:13px;line-height:1.45}
 .hi-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .hi-side{flex:1 1 330px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .hi-box{background:var(--panel);border:2px solid var(--line);padding:14px}
-.hi-box h3{font-family:'Pixelify Sans',monospace;font-size:15px;color:var(--amber);margin:0 0 10px;font-weight:700}
+.hi-box h3{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--amber);margin:0 0 12px;font-weight:400}
 .hi-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hi-stat small{display:block;font-size:11px;color:var(--muted)}
-.hi-stat b{font-family:'Pixelify Sans',monospace;font-size:20px}
+.hi-stat b{font-family:'Press Start 2P',monospace;font-weight:400;font-size:14px;line-height:1.6}
 .hi-steps{display:flex;flex-direction:column;gap:9px;font-size:12px;line-height:1.4;max-height:330px;overflow:auto}
 .hi-step{display:flex;gap:10px}
 .hi-step i{font-style:normal;font-weight:700;width:16px;flex-shrink:0}
@@ -62,13 +62,13 @@ const CSS = `
 .hi-about{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(12,13,18,.82)}
 .hi-about.on{display:flex}
 .hi-aboutcard{position:relative;width:min(640px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#f4efe3;color:#141414;border:4px solid #141414;box-shadow:8px 8px 0 #141414;padding:22px 26px;font-size:13px;line-height:1.5}
-.hi-aboutcard h2{font-family:'Pixelify Sans',monospace;font-size:26px;margin:0 0 10px}
+.hi-aboutcard h2{font-family:'Press Start 2P',monospace;font-weight:400;font-size:18px;line-height:1.3;margin:0 0 12px}
 .hi-aboutcard h3{font-size:15px;margin:16px 0 6px;color:#7a1f1f}
 .hi-aboutcard p{margin:8px 0}
 .hi-aboutcard ol{margin:6px 0 0;padding-left:22px}
 .hi-aboutcard li{margin:2px 0}
 .hi-aboutcard a{color:#7a1f1f;font-weight:700}
-.hi-aboutx{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:#141414;color:#f4efe3;font:700 16px 'Pixelify Sans',monospace;cursor:pointer}
+.hi-aboutx{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:#141414;color:#f4efe3;font:400 12px 'Press Start 2P',monospace;cursor:pointer}
 .hi-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}
 `;
 
