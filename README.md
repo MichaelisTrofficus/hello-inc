@@ -1,15 +1,25 @@
+> **Built for [12 Days of Weird Workflows](https://inngest.link/12-days-miguel)**, the build-a-thon organized by **Inngest** and **CodeTV**.
+
 # Hello, Inc.
 
-**12 AI agents. 1 task. 0 urgency.**
+**Enterprise-grade hello. Now with SOC 2 and a cooling-off period.**
 
-You give an AI company the simplest task in the world, like *"say hi"*. Then you watch 12 agents walk around a pixel-art office for 4 company days, hold a kickoff meeting, sleep on it, send it to Legal (who retries twice), get blocked by HR, wait for a CEO who is at Davos, announce the launch, and finally ship:
+![Hello, Inc. in action: 12 AI agents take 4 company days to say hi](media/hello-inc.gif)
+
+Hello, Inc. is the world's leading company specialized in one product: **saying hi**. Hand it the order and 12 durable AI agents walk around a pixel-art office for 4 company days, hold a kickoff meeting, sleep on it, send it to Legal (who retries twice), get blocked by HR, wait for a CEO who is at Davos, announce the launch, and finally ship:
 
 > **"Hello."**
-> 4 days · 429 messages · $3.40 in tokens
+> 4 days · 440 messages
 
 Every beat on screen is a real Inngest durable workflow step, streamed to the browser with Inngest Realtime.
 
-Built for **12 Days of [weird] Workflows** (Inngest × CodeTV).
+## About
+
+This is an entry for **12 Days of Weird Workflows**, the build-a-thon by [Inngest](https://www.inngest.com) and CodeTV. The rules: use all 12 Inngest primitives to do one simple thing in the most complicated way you can make work. The simple thing here is saying hi.
+
+- The order is fixed to *"say hi"* on the server. No visitor text ever reaches an LLM.
+- Without an API key the agents speak from canned lines, so the demo is free to run. Visitors can optionally paste their own Anthropic key for real dialogue; it is encrypted before it enters any Inngest event and is never stored in the browser.
+- The UI has an **About** button with the same story and the list of primitives.
 
 ---
 
@@ -41,27 +51,27 @@ While a run is going you can:
 | 9 | Fan-out | One launch announcement becomes 12 reaction events. | `step.sendEvent("announce")` |
 | 10 | Priority | The CEO reacts first (600), the intern last (-600). | `reactToLaunch` |
 | 11 | Batching | Every line said is an event. Meeting minutes are archived in batches of up to 20. | `meetingMinutes` |
-| 12 | Agent evals | An LLM-as-judge grades the output: *"Bureaucracy 10/10 · Said hi: technically"*. | `gradeOutput` |
+| 12 | Agent evals | An Inngest experiment (`group.experiment`) A/B tests two judge personas and records each one's *"Bureaucracy N/10"* score against its variant with `inngest.score.experiment`. | `gradeOutput` |
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env.local      # optional: add ANTHROPIC_API_KEY for real LLM dialogue
+cp .env.example .env.local      # optional: ANTHROPIC_API_KEY for real LLM dialogue (local only)
 npm run dev                     # Next.js on :3000
 npm run inngest                 # Inngest Dev Server on :8288, in a second terminal
 ```
 
-Open http://localhost:3000 and assign a task. The Inngest Dev Server UI at http://localhost:8288 shows every run, step, retry and sleep, which is the second half of the joke.
+Open http://localhost:3000 and order a hi. The Inngest Dev Server UI at http://localhost:8288 shows every run, step, retry and sleep, which is the second half of the joke.
 
-Without `ANTHROPIC_API_KEY`, agents speak from a canned pool of lines, so the whole thing runs for free. With it, every line is written in character by an LLM.
+Without `ANTHROPIC_API_KEY`, agents speak from a canned pool of lines, so the whole thing runs for free. With it, every line is written in character by an LLM. For bring-your-own-key, set `KEY_ENCRYPTION_SECRET` (`openssl rand -base64 32`).
 
 Pacing is set with `COMPANY_DAY` (default `6s`) and `CEO_TIMEOUT` (default `25s`). Set `COMPANY_DAY=1d` if you want the company to actually sleep.
 
 ## Deploy
 
 1. Push to GitHub and import the repo in Vercel.
-2. Connect Inngest Cloud (Vercel integration, or set `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY`).
+2. Connect Inngest Cloud (Vercel integration, or set `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY`) and set `KEY_ENCRYPTION_SECRET`. Do **not** set `ANTHROPIC_API_KEY` on the public site, or you pay for every visitor.
 3. Sync the app at `https://<your-app>/api/inngest`.
 
 Set `NEXT_PUBLIC_DEMO_MODE=1` to deploy the simulator only, with no backend.
@@ -77,7 +87,7 @@ Browser (canvas office) ──POST /api/task──▶ inngest.send("office/task.
                                                      ├─ step.invoke ▶ hr-review (NonRetriableError)
                                                      ├─ step.waitForEvent ◀ office/ceo.approved
                                                      ├─ step.sendEvent ▶ react-to-launch ×12 (throttle, priority)
-                                                     └─ step.invoke ▶ grade-output (eval)
+                                                     └─ step.invoke ▶ grade-output (group.experiment eval)
    office/idea.blockchain ▶ web3-pitch (debounce)
    office/chat.message    ▶ meeting-minutes (batchEvents)
 ```

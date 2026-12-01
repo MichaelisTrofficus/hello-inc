@@ -54,6 +54,22 @@ const CSS = `
 .hi-log b{font-weight:700}
 .hi-empty{color:var(--muted);font-size:12px}
 .hi-foot{font-size:11px;color:var(--muted)}
+.hi-banner{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center;margin:-18px -22px 0;padding:9px 16px;background:#000;border-bottom:2px solid var(--line);color:var(--text);text-decoration:none;font-size:12px}
+.hi-banner b{font-weight:700;font-size:14px;color:#fff}
+.hi-banner em{font-style:normal;color:#ff8f80}
+.hi-banner u{color:var(--amber);text-underline-offset:3px}
+.hi-banner:hover u{color:#fff}
+.hi-about{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(12,13,18,.82)}
+.hi-about.on{display:flex}
+.hi-aboutcard{position:relative;width:min(640px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#f4efe3;color:#141414;border:4px solid #141414;box-shadow:8px 8px 0 #141414;padding:22px 26px;font-size:13px;line-height:1.5}
+.hi-aboutcard h2{font-family:'Pixelify Sans',monospace;font-size:26px;margin:0 0 10px}
+.hi-aboutcard h3{font-size:15px;margin:16px 0 6px;color:#7a1f1f}
+.hi-aboutcard p{margin:8px 0}
+.hi-aboutcard ol{margin:6px 0 0;padding-left:22px}
+.hi-aboutcard li{margin:2px 0}
+.hi-aboutcard a{color:#7a1f1f;font-weight:700}
+.hi-aboutx{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:#141414;color:#f4efe3;font:700 16px 'Pixelify Sans',monospace;cursor:pointer}
+.hi-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}
 `;
 
 const ICON = { run: ['▶', '#7fb2ff'], ok: ['✓', '#5ad19a'], fail: ['✕', '#ef5a5a'], wait: ['⏸', '#f5b544'], retry: ['↻', '#f5b544'], skip: ['⊘', '#a3a9bd'] };
@@ -68,6 +84,9 @@ export function mountOffice(root, transport, opts = {}) {
   }
   root.classList.add('hi-root');
   root.innerHTML = `
+  <a class="hi-banner" href="https://inngest.link/12-days-miguel" target="_blank" rel="noopener">
+    <span>Built for</span> <b>12 Days of <em>Weird</em> Workflows</b> <span>an Inngest × CodeTV build-a-thon</span> <u>Learn more ↗</u>
+  </a>
   <header class="hi-head">
     <div><div class="hi-brand">HELLO, INC.</div><div class="hi-sub">Enterprise-grade hello. Now with SOC 2 and a cooling-off period.</div></div>
     <form class="hi-form" data-form>
@@ -80,6 +99,7 @@ export function mountOffice(root, transport, opts = {}) {
         <small>Optional. Without it the agents use canned lines (free). Your key is encrypted, used only for this run, and never stored in your browser.</small>
       </details>` : ''}
     </form>
+    <button class="hi-btn ghost" type="button" data-about>About</button>
     <div class="hi-clock"><b data-clock>DAY 1 · 09:00</b><span>company time</span></div>
   </header>
   <main class="hi-main">
@@ -106,7 +126,37 @@ export function mountOffice(root, transport, opts = {}) {
       <div class="hi-box"><h3>#general</h3><div class="hi-log" data-log><div class="hi-empty">Quiet. Suspiciously quiet.</div></div></div>
     </aside>
   </main>
-  <footer class="hi-foot">${esc(opts.footer || '12 agents · 12 durable workflows · 1 greeting. Built on Inngest.')}</footer>`;
+  <footer class="hi-foot">${esc(opts.footer || '12 agents · 12 durable workflows · 1 greeting. Built on Inngest.')}</footer>
+  <div class="hi-about" data-about-modal role="dialog" aria-modal="true" aria-label="About Hello, Inc.">
+    <div class="hi-aboutcard">
+      <button class="hi-aboutx" type="button" data-about-close aria-label="Close">X</button>
+      <h2>About Hello, Inc.</h2>
+      <p>Hello, Inc. is the world's leading company specialized in one product: <b>saying hi</b>. It employs 12 durable AI agents who, given the task "say hi", need 4 company days, a kickoff meeting, a legal retry loop, an HR rejection and a CEO who is at Davos to ship a single word: <b>"Hello."</b></p>
+      <p>It is an entry for <b>12 Days of Weird Workflows</b>, the build-a-thon by Inngest and CodeTV: do one simple thing in the most over-engineered way possible, using all 12 Inngest primitives.</p>
+      <p>${opts.byok ? 'Every beat on screen is a real Inngest durable workflow step, streamed to your browser with Inngest Realtime.' : 'This is the offline demo: a local simulator plays the same events the real workflows publish.'}</p>
+      <h3>The 12 primitives</h3>
+      <ol>
+        <li><b>Durable steps:</b> every line and every move is a memoized step.</li>
+        <li><b>Fail fast:</b> HR rejects the wording with a NonRetriableError.</li>
+        <li><b>Invoke:</b> Legal is a separate, flaky function.</li>
+        <li><b>Wait for event:</b> the run waits for you, the CEO.</li>
+        <li><b>Sleep and cancel:</b> the team sleeps on it; "Fire everyone" cancels the run.</li>
+        <li><b>Concurrency keys:</b> one office per visitor.</li>
+        <li><b>Throttling:</b> the CFO rate-limits the company.</li>
+        <li><b>Debounce:</b> many blockchain ideas, one pitch.</li>
+        <li><b>Fan-out:</b> one announcement, 12 reactions.</li>
+        <li><b>Priority:</b> the CEO reacts first, the intern last.</li>
+        <li><b>Batching:</b> meeting minutes archived in batches of 20.</li>
+        <li><b>Agent evals:</b> an experiment A/B tests two judges.</li>
+      </ol>
+      ${opts.byok ? '<p style="font-size:12px;opacity:.75">Your Anthropic key, if you add one, is encrypted, used only for your run and never stored in your browser.</p>' : ''}
+      <div class="hi-links">
+        <a href="https://inngest.link/12-days-miguel" target="_blank" rel="noopener">12 Days of Weird Workflows ↗</a>
+        <a href="https://github.com/MichaelisTrofficus/hello-inc" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        <a href="https://www.inngest.com" target="_blank" rel="noopener">Inngest ↗</a>
+      </div>
+    </div>
+  </div>`;
 
   const $ = (sel) => root.querySelector(sel);
   const office = createOffice($('[data-canvas]'));
@@ -238,5 +288,12 @@ export function mountOffice(root, transport, opts = {}) {
   buttons.pitch.addEventListener('click', () => { pitches++; buttons.pitch.textContent = `Pitch blockchain ×${pitches}`; transport.action('pitch'); });
   buttons.fire.addEventListener('click', () => { transport.action('fire'); });
 
-  return { handle, destroy() { unsub && unsub(); office.destroy(); clearInterval(timer); } };
+  const about = $('[data-about-modal]');
+  const setAbout = (on) => about.classList.toggle('on', on);
+  $('[data-about]').addEventListener('click', () => setAbout(true));
+  about.addEventListener('click', (e) => { if (e.target === about || e.target.closest('[data-about-close]')) setAbout(false); });
+  const onKey = (e) => { if (e.key === 'Escape') setAbout(false); };
+  document.addEventListener('keydown', onKey);
+
+  return { handle, destroy() { unsub && unsub(); office.destroy(); clearInterval(timer); document.removeEventListener('keydown', onKey); } };
 }
