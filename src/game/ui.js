@@ -146,7 +146,7 @@ export function mountOffice(root, transport, opts = {}) {
         <li><b>Debounce:</b> many blockchain ideas, one pitch.</li>
         <li><b>Fan-out:</b> one announcement, 12 reactions.</li>
         <li><b>Priority:</b> the CEO reacts first, the intern last.</li>
-        <li><b>Batching:</b> meeting minutes archived in batches of 20.</li>
+        <li><b>Batching:</b> meeting minutes archived in batches of 5.</li>
         <li><b>Agent evals:</b> an experiment A/B tests two judges.</li>
       </ol>
       ${opts.byok ? '<p style="font-size:12px;opacity:.75">Your Anthropic key, if you add one, is encrypted, used only for your run and never stored in your browser.</p>' : ''}

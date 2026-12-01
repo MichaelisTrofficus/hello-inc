@@ -50,7 +50,7 @@ While a run is going you can:
 | 8 | Debounce | Blockchain ideas collapse into a single pitch after 6s of silence. | `web3Pitch` |
 | 9 | Fan-out | One launch announcement becomes 12 reaction events. | `step.sendEvent("announce")` |
 | 10 | Priority | The CEO reacts first (600), the intern last (-600). | `reactToLaunch` |
-| 11 | Batching | Every line said is an event. Meeting minutes are archived in batches of up to 20. | `meetingMinutes` |
+| 11 | Batching | Every line said is an event. Meeting minutes are archived in batches of up to 5. | `meetingMinutes` |
 | 12 | Agent evals | An Inngest experiment (`group.experiment`) A/B tests two judge personas and records each one's *"Bureaucracy N/10"* score against its variant with `inngest.score.experiment`. | `gradeOutput` |
 
 ## Run locally

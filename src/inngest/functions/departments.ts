@@ -70,12 +70,12 @@ export const web3Pitch = inngest.createFunction(
 
 // Day 11 · batching
 // Every line said in the office is an event. Instead of one DB write per line,
-// minutes are archived in batches of up to 20.
+// minutes are archived in batches of up to 5.
 export const meetingMinutes = inngest.createFunction(
   {
     id: "meeting-minutes",
     triggers: [{ event: EV.chatMessage }],
-    batchEvents: { maxSize: 20, timeout: "5s", key: "event.data.taskId" },
+    batchEvents: { maxSize: 5, timeout: "5s", key: "event.data.taskId" },
   },
   async ({ events, step }) => {
     const taskId = (events[0].data as { taskId: string }).taskId;
@@ -83,7 +83,7 @@ export const meetingMinutes = inngest.createFunction(
     // Swap this for one bulk insert into your DB of choice.
     await step.run("archive-batch", () => ({ archived: events.length }));
     await step.realtime.publish("minutes", ch.events, { type: "minutes", add: events.length });
-    await step.realtime.publish("minutes-step", ch.events, { type: "step", id: "minutes", label: "Meeting minutes archived in batches", code: `batchEvents · maxSize 20 · last batch ${events.length}`, status: "ok" });
+    await step.realtime.publish("minutes-step", ch.events, { type: "step", id: "minutes", label: "Meeting minutes archived in batches", code: `batchEvents · maxSize 5 · last batch ${events.length}`, status: "ok" });
   },
 );
 

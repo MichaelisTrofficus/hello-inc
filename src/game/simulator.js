@@ -28,12 +28,12 @@ export function createSimulator({ speed = 1 } = {}) {
     r.timers = r.timers || []; r.timers.push(t);
   });
 
-  // batchEvents: chat lines are archived in batches of up to 20 or every 5s
+  // batchEvents: chat lines are archived in batches of up to 5 or every 5s
   function flushMinutes(r) {
     if (!r.pendingMinutes) return;
     r.archived += r.pendingMinutes; r.pendingMinutes = 0;
     emit({ type: 'minutes', archived: r.archived });
-    emit({ type: 'step', id: 'minutes', label: 'Meeting minutes archived in batches', code: `batchEvents · maxSize 20 · ${r.archived} lines`, status: 'ok' });
+    emit({ type: 'step', id: 'minutes', label: 'Meeting minutes archived in batches', code: `batchEvents · maxSize 5 · ${r.archived} lines`, status: 'ok' });
   }
 
   function say(r, agent, section, ms) {
@@ -47,7 +47,7 @@ export function createSimulator({ speed = 1 } = {}) {
     const tk = 90 + Math.floor(Math.random() * 90); // simulated usage, same shape as the real one
     emit({ type: 'usage', tokens: tk, cost: (tk * 3) / 1_000_000 });
     r.pendingMinutes++;
-    if (r.pendingMinutes >= 20) flushMinutes(r);
+    if (r.pendingMinutes >= 5) flushMinutes(r);
     clearTimeout(r.minutesTimer);
     r.minutesTimer = setTimeout(() => flushMinutes(r), 5000 / speed);
   }
