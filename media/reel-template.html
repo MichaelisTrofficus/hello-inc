@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hello, Inc. — reel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@700&display=swap">
+<style>
+:root{--navy:#1c2148;--blue:#d7ecfb;--lav:#efeafc;--mint:#d6f5e1;--cyan:#5de0ea;--yellow:#ffe58f;--coral:#ffb4a8;--okfill:#c8f2d6;--muted:#4b5180;
+  --display:'Archivo Black','Inter',sans-serif;--sans:'Inter',sans-serif;--mono:'JetBrains Mono','DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--navy);font-family:var(--sans)}
+.reel{width:720px;height:1280px;padding:22px 22px;display:flex;flex-direction:column;gap:18px;overflow:hidden;background:#fff}
+
+.top{display:flex;align-items:center;gap:14px;height:68px;flex:none}
+.top img{display:block}
+.title{flex:1;height:68px;border:3px solid var(--navy);border-radius:16px;box-shadow:4px 4px 0 var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
+.title h1{margin:0;font:400 25px/1.05 var(--display);letter-spacing:-.3px}
+.title p{margin:3px 0 0;font:600 12px var(--sans);color:var(--muted)}
+
+.band{position:relative;flex:none;border:3px solid var(--navy);border-radius:16px;box-shadow:4px 4px 0 var(--navy);display:flex;gap:12px;padding:12px}
+.side{width:96px;flex:none;display:flex;flex-direction:column;gap:5px}
+.badge{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;font:400 15px var(--display);display:flex;align-items:center;justify-content:center}
+.side b{font:800 15px/1.1 var(--sans)}
+.side small{font:600 10.5px/1.3 var(--sans);color:var(--muted)}
+.chip{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:1px 7px;font:700 9.5px var(--mono);background:#fff;white-space:nowrap}
+.card{position:relative;background:#fff;border:2.5px solid var(--navy);border-radius:11px;box-shadow:3px 3px 0 var(--navy);padding:7px 9px;transition:background .2s}
+.card b{display:block;font:800 13px/1.15 var(--sans);margin-bottom:5px}
+.num{position:absolute;top:-10px;right:-9px;width:22px;height:22px;border-radius:50%;background:var(--cyan);border:2.5px solid var(--navy);font:800 11px var(--sans);display:flex;align-items:center;justify-content:center}
+.btn{display:inline-block;background:var(--yellow);border:2px solid var(--navy);border-radius:7px;box-shadow:2px 2px 0 var(--navy);padding:2px 8px;font:800 11px var(--sans);transition:all .1s}
+.btn.press{transform:translate(2px,2px);box-shadow:none;background:#fff}
+
+.a{background:var(--blue);height:104px}
+.a .cards{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.link{position:relative;height:34px;margin:-6px 0;flex:none}
+.link .arr{position:absolute;top:2px;bottom:4px;width:0;border-left:3px solid var(--navy)}
+.link .arr::after{content:'';position:absolute;left:-7.5px;border:6px solid transparent}
+.link .down::after{bottom:-6px;border-top:9px solid var(--navy)}
+.link .up{border-left-style:dashed}
+.link .up::after{top:-6px;border-bottom:9px solid var(--navy)}
+.link .tagl{position:absolute;top:5px;background:#fff;border:2.5px solid var(--navy);border-radius:999px;padding:2px 9px;font:700 10.5px var(--mono);transition:box-shadow .15s,background .15s}
+.blip{background:var(--cyan)!important;box-shadow:0 0 0 4px rgba(93,224,234,.5)}
+
+.b{background:var(--lav);height:232px}
+.flow{flex:1;border:2.5px dashed var(--navy);border-radius:12px;padding:8px 12px 12px 14px;display:flex;flex-direction:column;gap:14px}
+.flowhead{display:flex;justify-content:space-between;align-items:center}
+.flowhead span{font:700 12px var(--mono)}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.step{position:relative;height:66px;background:#fff;border:2.5px solid var(--navy);border-radius:10px;box-shadow:3px 3px 0 var(--navy);padding:10px 6px 5px 8px;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,transform .2s}
+.step::after{content:'';position:absolute;right:-13px;top:25px;border:5px solid transparent;border-left:7px solid var(--navy)}
+.step.last::after{display:none}
+.step .n{position:absolute;top:-10px;left:-9px;width:21px;height:21px;border-radius:50%;background:var(--cyan);border:2.5px solid var(--navy);font:800 10.5px var(--sans);display:flex;align-items:center;justify-content:center}
+.step b{font:800 11.5px/1.12 var(--sans)}
+.step code{font:700 9px/1.2 var(--mono);color:var(--muted)}
+
+.c{background:var(--mint);height:148px}
+.c .cards{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+.c .card{padding:6px 9px}
+.c .card b{margin-bottom:4px}
+
+.on{background:var(--yellow)!important}
+.step.on{transform:translate(-1px,-2px)}
+.ok{background:var(--okfill)!important}
+.bad{background:var(--coral)!important}
+
+.stage{position:relative;flex:none;border:3px solid var(--navy);border-radius:14px;box-shadow:5px 5px 0 var(--navy);overflow:hidden;background:#1c2148}
+.stage canvas{display:block;width:100%;image-rendering:pixelated}
+.stagetag{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;gap:6px;align-items:center;background:#fff;border:2.5px solid var(--navy);border-radius:999px;padding:2px 10px 2px 3px;font:800 11px var(--sans)}
+.stagetag .badge{width:20px;height:20px;font-size:11px;border-radius:50%}
+.final{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(28,33,72,.55)}
+.final.show{display:flex}
+.fcard{background:#fff;border:3px solid var(--navy);border-radius:16px;box-shadow:6px 6px 0 var(--navy);padding:14px 30px 16px;text-align:center}
+.fcard h2{margin:0;font:400 22px var(--display)}
+.fcard .big{display:inline-block;margin:8px 0;padding:2px 14px;background:var(--yellow);border:3px solid var(--navy);border-radius:10px;font:400 40px var(--display)}
+.fcard p{margin:2px 0;font:600 13px var(--sans);color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;flex:none}
+.st{background:#fff;border:3px solid var(--navy);border-radius:12px;box-shadow:4px 4px 0 var(--navy);padding:6px 12px}
+.st small{display:block;font:700 11px var(--sans);color:var(--muted)}
+.st b{font:400 21px var(--display)}
+.cap{text-align:center;font:600 12px var(--sans);color:var(--muted)}
+
+/* LinkedIn 4:5 layout (960x1200 css -> 1080x1350) */
+.li .reel{width:960px;height:1200px;padding:22px 24px;gap:14px}
+.li .top{height:66px}.li .title{height:66px}.li .title h1{font-size:30px}.li .title p{font-size:13px}
+.li .side{width:112px}.li .side b{font-size:16px}.li .side small{font-size:11.5px}
+.li .a{height:84px}.li .card b{font-size:14.5px}.li .chip{font-size:10.5px}.li .btn{font-size:12px}
+.li .b{height:204px}.li .step{height:64px}.li .step b{font-size:13.5px}.li .step code{font-size:10.5px}.li .row{gap:16px}.li .flow{gap:12px}
+.li .c{height:94px}.li .c .cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.li .c .card b{font-size:12.5px;white-space:nowrap}.li .c .chip{font-size:9px;padding:1px 5px}.li #f-minutes b{font-size:11px}.li .c .side small{display:none}
+.li .link .tagl{font-size:11.5px}
+.li .stage{width:800px;align-self:center}
+.li .stagetag{font-size:13px}
+.li .st b{font-size:24px}.li .st small{font-size:12px}
+.li .cap{display:none}
+</style>
+</head>
+<body>
+<div class="reel">
+  <div class="top">
+    <img src="/*LOGO*/" width="64" height="52" alt="The Neural Maze">
+    <div class="title"><h1>Hello, Inc. on Inngest</h1><p>12 AI agents take 4 days to say "hi"</p></div>
+    <img src="/*MASCOT*/" width="52" height="52" alt="">
+  </div>
+
+  <div class="band a">
+    <div class="side"><div class="badge">A</div><b>Your app</b><small>Next.js · pixel office</small></div>
+    <div class="cards">
+      <div class="card" id="b-browser"><b>Pixel office</b><span class="chip">POST /api/task</span></div>
+      <div class="card" id="b-ceo"><span class="num">7</span><b>You, the CEO</b><span class="btn" id="ceobtn">Approve</span></div>
+      <div class="card" id="b-fire"><b>Fire everyone</b><span class="chip">cancelOn</span></div>
+    </div>
+  </div>
+
+  <div class="link">
+    <div class="arr down" style="left:30%"></div><span class="tagl" style="left:calc(30% + 12px)">inngest.send()</span>
+    <div class="arr up" style="left:65%"></div><span class="tagl" id="b-realtime" style="left:calc(65% + 12px)">Realtime · every move</span>
+  </div>
+
+  <div class="band b">
+    <div class="side"><div class="badge">B</div><b>Inngest</b><small>main workflow</small>
+      <span class="chip" style="align-self:flex-start;margin-top:4px">concurrency</span>
+      <span class="chip" style="align-self:flex-start">throttle</span>
+      <span class="chip" style="align-self:flex-start">cancelOn</span></div>
+    <div class="flow">
+      <div class="flowhead"><span>run-the-company</span><span class="chip">durable steps</span></div>
+      <div class="row">
+        <div class="step" id="p-kickoff"><span class="n">1</span><b>Kickoff</b><code>step.run ×7</code></div>
+        <div class="step" id="p-sleep"><span class="n">2</span><b>Sleep on it</b><code>sleep 1d</code></div>
+        <div class="step" id="p-legal"><span class="n">3</span><b>Legal</b><code>invoke</code></div>
+        <div class="step" id="p-cooling"><span class="n">4</span><b>Cooling-off</b><code>sleep 48h</code></div>
+        <div class="step last" id="p-hr"><span class="n">5</span><b>HR review</b><code>invoke</code></div>
+      </div>
+      <div class="row">
+        <div class="step" id="p-rewrite"><span class="n">6</span><b>Rewrite "hi"</b><code>step.run</code></div>
+        <div class="step" id="p-ceo"><span class="n">7</span><b>CEO sign-off</b><code>waitForEvent</code></div>
+        <div class="step" id="p-announce"><span class="n">8</span><b>Announce</b><code>sendEvent ×12</code></div>
+        <div class="step" id="p-eval"><span class="n">9</span><b>Grade</b><code>invoke</code></div>
+        <div class="step last" id="p-done"><span class="n">✓</span><b>"Hello."</b><code>return</code></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="link" style="height:24px">
+    <div class="arr down" style="left:30%"></div><div class="arr down" style="left:65%"></div>
+  </div>
+
+  <div class="band c">
+    <div class="side"><div class="badge">C</div><b>Departments</b><small>6 functions, each with its own flow control</small></div>
+    <div class="cards">
+      <div class="card" id="f-web3"><span class="num">1</span><b>web3-pitch</b><span class="chip" id="web3chip">debounce 6s</span></div>
+      <div class="card" id="f-legal"><span class="num">3</span><b>legal-review</b><span class="chip">retries 2</span></div>
+      <div class="card" id="f-hr"><span class="num">5</span><b>hr-review</b><span class="chip">NonRetriable</span></div>
+      <div class="card" id="f-minutes"><span class="num">∗</span><b>meeting-minutes</b><span class="chip">batch 20</span></div>
+      <div class="card" id="f-react"><span class="num">8</span><b>react ×12</b><span class="chip">throttle · priority</span></div>
+      <div class="card" id="f-grade"><span class="num">9</span><b>grade-output</b><span class="chip">LLM eval</span></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="stagetag"><span class="badge">D</span>The office, live</div>
+    <div class="final" id="final"><div class="fcard" id="fcard"></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="st"><small>Company time</small><b id="clock">Day 1 · 09:00</b></div>
+    <div class="st"><small>Messages</small><b id="msgs">0</b></div>
+    <div class="st"><small>Tokens burned</small><b id="cost" style="color:#d9473b">$0.00</b></div>
+  </div>
+  <div class="cap">12 agents · 12 durable workflows · 1 greeting</div>
+</div>
+<script type="module">
+/*MODULES*/
+{
+  if (new URLSearchParams(location.search).get('layout') === 'li') document.body.classList.add('li');
+  const $ = (id) => document.getElementById(id);
+  const office = createOffice($('cv'), {
+    font: "'Pixelify Sans','DejaVu Sans Mono',monospace",
+    theme: { void: '#1c2148', wall: '#2b3270', wallTop: '#4a55a8', label: '#1c2148' },
+  });
+  const sim = createSimulator({ speed: Number(new URLSearchParams(location.search).get('speed')) || 1 });
+
+  // workflow step id -> diagram boxes it lights up
+  const MAP = {
+    receive: ['b-browser'], kickoff: ['p-kickoff'], web3: ['f-web3'], sleep: ['p-sleep'],
+    legal: ['p-legal', 'f-legal'], cooling: ['p-cooling'], hr: ['p-hr', 'f-hr'], rewrite: ['p-rewrite'],
+    ceo: ['p-ceo', 'b-ceo'], announce: ['p-announce'], reactions: ['p-announce', 'f-react'],
+    minutes: [], eval: ['p-eval', 'f-grade'], cancel: ['b-fire'],
+  };
+  const CLS = { run: 'on', wait: 'on', retry: 'on', ok: 'ok', skip: 'ok', fail: 'bad' };
+  const setState = (id, cls) => { const el = $(id); if (!el) return; el.classList.remove('on', 'ok', 'bad'); if (cls) el.classList.add(cls); };
+  const blip = (id) => { const el = $(id); el.classList.add('blip'); clearTimeout(el._b); el._b = setTimeout(() => el.classList.remove('blip'), 300); };
+
+  let started = 0;
+  function clock() {
+    const m = Math.floor(((performance.now() - started) / 1000) * 20) + 9 * 60;
+    $('clock').textContent = `Day ${Math.floor(m / 1440) + 1} · ${String(Math.floor((m % 1440) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    return m;
+  }
+
+  let tick = 0;
+  sim.subscribe((ev) => {
+    office.handle(ev);
+    if (ev.type !== 'stats') blip('b-realtime');
+    if (ev.type === 'step') {
+      (MAP[ev.id] || []).forEach((id) => setState(id, CLS[ev.status]));
+      if (ev.id === 'hr' && ev.status === 'fail') setState('p-hr', 'ok');
+      if (ev.id === 'ceo' && ev.status === 'ok') setState('b-ceo', 'ok');
+      if (ev.id === 'web3') { const m = /(\d+)\s*→\s*1/.exec(ev.code); $('web3chip').textContent = m ? `debounce · ${m[1]} → 1` : 'debounce 6s'; }
+    }
+    if (ev.type === 'minutes') { setState('f-minutes', 'ok'); blip('f-minutes'); }
+    if (ev.type === 'stats') { $('msgs').textContent = ev.messages; $('cost').textContent = '$' + ev.cost.toFixed(2); }
+    if (ev.type === 'clock') {
+      const now = clock();
+      const target = (Math.floor(now / 1440) + (ev.days || 1)) * 1440 + 9 * 60;
+      started -= ((target - now) / 20) * 1000;
+      office.handle({ type: 'flash' });
+    }
+    if (ev.type === 'phase' && ev.phase === 'ceo-wait') {
+      setTimeout(() => { $('ceobtn').classList.add('press'); setTimeout(() => $('ceobtn').classList.remove('press'), 300); sim.action('approve'); }, 5500);
+    }
+    if (ev.type === 'done') {
+      setState('p-done', 'ok');
+      const days = Math.floor(clock() / 1440) + 1;
+      clearInterval(tick);
+      setTimeout(() => {
+        $('fcard').innerHTML = `<h2>Shipped.</h2><div class="big">"${ev.output}"</div><p>${days} days · ${ev.messages} messages · $${ev.cost.toFixed(2)}</p><p>original task: "say hi"</p>`;
+        $('final').classList.add('show');
+        window.__reelDone = true;
+      }, 2500);
+    }
+  });
+
+  window.__startReel = () => {
+    started = performance.now();
+    tick = setInterval(clock, 100);
+    sim.start('say hi');
+    // someone mashes the blockchain button during the kickoff
+    setTimeout(() => { for (let i = 0; i < 4; i++) setTimeout(() => sim.action('pitch'), i * 220); }, 13000);
+  };
+  if (!new URLSearchParams(location.search).has('manual')) setTimeout(() => window.__startReel(), 600);
+}
+</script>
+</body>
+</html>

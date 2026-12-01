@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hello, Inc. — 12 durable workflow primitives</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@700&display=swap">
+<style>
+:root{--navy:#1c2148;--blue:#d7ecfb;--lav:#efeafc;--mint:#d6f5e1;--cyan:#5de0ea;--yellow:#ffe58f;--coral:#ffb4a8;--okfill:#c8f2d6;--muted:#4b5180;
+  --display:'Archivo Black','Inter',sans-serif;--sans:'Inter',sans-serif;--mono:'JetBrains Mono','DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--navy);font-family:var(--sans)}
+.reel{width:960px;height:1200px;padding:22px 26px;display:flex;flex-direction:column;gap:15px;overflow:hidden;background:#fff}
+
+.brandrow{display:flex;align-items:center;gap:16px;height:46px;flex:none;padding:0 4px}
+.brandrow .inngest{height:40px;width:auto;display:block}
+.cross{position:relative;width:64px;height:2px;background:var(--navy)}
+.cross::after{content:'';position:absolute;left:31px;top:-9px;width:2px;height:20px;background:var(--navy)}
+.brandrow .nm{height:44px;width:auto;display:block}
+.weird{margin-left:auto;background:var(--coral);border:2.5px solid var(--navy);border-radius:999px;box-shadow:3px 3px 0 var(--navy);padding:5px 14px;font:700 13px var(--mono);letter-spacing:.5px;white-space:nowrap}
+.title{flex:none;height:100px;border:3px solid var(--navy);border-radius:16px;box-shadow:4px 4px 0 var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.title h1{margin:0;font:400 46px/1 var(--display);letter-spacing:-.5px}
+.title p{margin:0;font:800 20px var(--sans)}
+.title p span{color:#5a63c7}
+
+.grid{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 18px;padding:15px 16px 14px;background:var(--lav);border:3px solid var(--navy);border-radius:16px;box-shadow:4px 4px 0 var(--navy)}
+.tile{position:relative;height:88px;background:#fff;border:3px solid var(--navy);border-radius:12px;box-shadow:3px 3px 0 var(--navy);padding:11px 10px 7px 14px;display:flex;flex-direction:column;gap:3px;transition:background .25s,transform .25s,box-shadow .25s}
+.n{position:absolute;top:-12px;left:-10px;width:28px;height:28px;border-radius:50%;background:var(--cyan);border:3px solid var(--navy);font:800 12.5px var(--sans);display:flex;align-items:center;justify-content:center}
+.tile b{font:800 16px/1.1 var(--sans)}
+.tile span{font:600 12px/1.3 var(--sans);color:var(--muted)}
+.tile code{margin-top:auto;font:700 10.5px var(--mono);color:var(--navy);opacity:.75}
+.chk{position:absolute;top:8px;right:9px;width:22px;height:22px;border-radius:6px;border:2.5px solid var(--navy);background:#fff;font:700 14px 'DejaVu Sans',sans-serif;display:flex;align-items:center;justify-content:center;color:var(--navy);transition:all .2s}
+.chk::after{content:''}
+.ok .chk::after{content:'\2713'}
+.on{background:var(--yellow)!important;transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--navy)!important}
+.ok{background:var(--okfill)!important}
+.ok .chk{background:var(--cyan)}
+.bad{background:var(--coral)!important;transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--navy)!important}
+
+.stage{position:relative;flex:none;width:846px;align-self:center;border:3px solid var(--navy);border-radius:16px;box-shadow:5px 5px 0 var(--navy);overflow:hidden;background:#1c2148}
+.stage canvas{display:block;width:100%;image-rendering:pixelated}
+.final{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(28,33,72,.55)}
+.final.show{display:flex}
+.fcard{background:#fff;border:3px solid var(--navy);border-radius:16px;box-shadow:6px 6px 0 var(--navy);padding:16px 34px 18px;text-align:center}
+.fcard h2{margin:0;font:400 24px var(--display)}
+.fcard .big{display:inline-block;margin:10px 0;padding:2px 16px;background:var(--yellow);border:3px solid var(--navy);border-radius:10px;font:400 46px var(--display)}
+.fcard p{margin:3px 0;font:600 14px var(--sans);color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;flex:none}
+.st{background:#fff;border:3px solid var(--navy);border-radius:12px;box-shadow:4px 4px 0 var(--navy);padding:7px 14px}
+.st small{display:block;font:700 12px var(--sans);color:var(--muted)}
+.st b{font:400 24px var(--display)}
+.st.hi{background:var(--blue)}
+</style>
+</head>
+<body>
+<div class="reel">
+  <div class="brandrow">
+    <img class="inngest" src="/*INNGEST*/" alt="Inngest">
+    <div class="cross" aria-hidden="true"></div>
+    <img class="nm" src="/*LOGOTIGHT*/" alt="The Neural Maze">
+    <span class="weird">12 DAYS OF WEIRD WORKFLOWS</span>
+  </div>
+  <div class="title"><h1>Hello, Inc.</h1><p>12 AI agents <span>·</span> every Inngest primitive</p></div>
+
+  <div class="grid">
+    <div class="tile" id="t1"><span class="n">1</span><span class="chk"></span><b>Durable steps</b><span>every line and move is memoized</span><code>step.run</code></div>
+    <div class="tile" id="t2"><span class="n">2</span><span class="chk"></span><b>Fail fast</b><span>HR rejects "hi", 0 retries wasted</span><code>NonRetriableError</code></div>
+    <div class="tile" id="t3"><span class="n">3</span><span class="chk"></span><b>Invoke</b><span>flaky Legal runs on its own</span><code>step.invoke</code></div>
+    <div class="tile" id="t4"><span class="n">4</span><span class="chk"></span><b>Wait for event</b><span>paused until you approve as CEO</span><code>step.waitForEvent</code></div>
+    <div class="tile" id="t5"><span class="n">5</span><span class="chk"></span><b>Sleep &amp; cancel</b><span>sleep on it 1d, or fire everyone</span><code>step.sleep · cancelOn</code></div>
+    <div class="tile" id="t6"><span class="n">6</span><span class="chk"></span><b>Concurrency</b><span>one office per visitor</span><code>concurrency.key</code></div>
+    <div class="tile" id="t7"><span class="n">7</span><span class="chk"></span><b>Throttle</b><span>CFO caps reactions to 1 / 2s</span><code>throttle</code></div>
+    <div class="tile" id="t8"><span class="n">8</span><span class="chk"></span><b>Debounce</b><span id="t8s">blockchain pitches → 1</span><code>debounce</code></div>
+    <div class="tile" id="t9"><span class="n">9</span><span class="chk"></span><b>Fan-out</b><span>1 launch → 12 reactions</span><code>step.sendEvent</code></div>
+    <div class="tile" id="t10"><span class="n">10</span><span class="chk"></span><b>Priority</b><span>CEO reacts first, intern last</span><code>priority.run</code></div>
+    <div class="tile" id="t11"><span class="n">11</span><span class="chk"></span><b>Batching</b><span>minutes saved 20 lines at a time</span><code>batchEvents</code></div>
+    <div class="tile" id="t12"><span class="n">12</span><span class="chk"></span><b>Evals</b><span>an LLM judge grades "Hello."</span><code>LLM-as-judge</code></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="final" id="final"><div class="fcard" id="fcard"></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="st"><small>Company time</small><b id="clock">Day 1 · 09:00</b></div>
+    <div class="st hi"><small>Primitives used</small><b id="used">0 / 12</b></div>
+    <div class="st"><small>Tokens burned</small><b id="cost" style="color:#d9473b">$0.00</b></div>
+  </div>
+</div>
+<script type="module">
+/*MODULES*/
+{
+  const $ = (id) => document.getElementById(id);
+  const office = createOffice($('cv'), {
+    font: "'Pixelify Sans','DejaVu Sans Mono',monospace",
+    theme: { void: '#1c2148', wall: '#2b3270', wallTop: '#4a55a8', label: '#1c2148' },
+  });
+  const sim = createSimulator({ speed: Number(new URLSearchParams(location.search).get('speed')) || 1 });
+
+  const used = new Set();
+  function mark(n, state, ms) {
+    const el = $('t' + n);
+    el.classList.remove('on', 'ok', 'bad');
+    if (state === 'on' || state === 'bad') el.classList.add(state);
+    if (state === 'ok' || state === 'on' || state === 'bad') used.add(n);
+    if (state === 'ok') el.classList.add('ok');
+    $('used').textContent = `${used.size} / 12`;
+    // a flash: show it active, then settle as used
+    if (ms) { clearTimeout(el._t); el._t = setTimeout(() => mark(n, 'ok'), ms); }
+  }
+
+  let started = 0, tick = 0;
+  function clock() {
+    const m = Math.floor(((performance.now() - started) / 1000) * 20) + 9 * 60;
+    $('clock').textContent = `Day ${Math.floor(m / 1440) + 1} · ${String(Math.floor((m % 1440) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    return m;
+  }
+
+  sim.subscribe((ev) => {
+    office.handle(ev);
+    if (ev.type === 'step') {
+      const s = ev.status;
+      switch (ev.id) {
+        case 'receive': mark(6, 'on', 2200); break;
+        case 'kickoff': mark(1, s === 'ok' ? 'ok' : 'on'); break;
+        case 'web3': if (s === 'skip') { const m = /(\d+)\s*→\s*1/.exec(ev.code); if (m) $('t8s').textContent = `${m[1]} blockchain pitches → 1`; mark(8, 'on', 2200); } break;
+        case 'sleep': case 'cooling': mark(5, s === 'ok' ? 'ok' : 'on'); break;
+        case 'legal': mark(3, s === 'ok' ? 'ok' : 'on'); break;
+        case 'hr': if (s === 'fail') mark(2, 'bad', 2600); break;
+        case 'ceo': mark(4, s === 'ok' ? 'ok' : 'on'); break;
+        case 'announce': mark(9, 'on', 2400); break;
+        case 'reactions': if (s === 'run') { mark(7, 'on'); mark(10, 'on'); } else { mark(7, 'ok'); mark(10, 'ok'); } break;
+        case 'eval': mark(12, s === 'ok' ? 'ok' : 'on'); break;
+        default: break;
+      }
+    }
+    if (ev.type === 'minutes') mark(11, 'on', 1100);
+    if (ev.type === 'stats') $('cost').textContent = '$' + ev.cost.toFixed(2);
+    if (ev.type === 'clock') {
+      const now = clock();
+      const target = (Math.floor(now / 1440) + (ev.days || 1)) * 1440 + 9 * 60;
+      started -= ((target - now) / 20) * 1000;
+      office.handle({ type: 'flash' });
+    }
+    if (ev.type === 'phase' && ev.phase === 'ceo-wait') setTimeout(() => sim.action('approve'), 5500);
+    if (ev.type === 'done') {
+      const days = Math.floor(clock() / 1440) + 1;
+      clearInterval(tick);
+      setTimeout(() => {
+        $('fcard').innerHTML = `<h2>Shipped.</h2><div class="big">"${ev.output}"</div><p>${days} days · 12 / 12 primitives · $${ev.cost.toFixed(2)}</p><p>original task: "say hi"</p>`;
+        $('final').classList.add('show');
+        window.__reelDone = true;
+      }, 2500);
+    }
+  });
+
+  window.__startReel = () => {
+    started = performance.now();
+    tick = setInterval(clock, 100);
+    sim.start('say hi');
+    setTimeout(() => { for (let i = 0; i < 4; i++) setTimeout(() => sim.action('pitch'), i * 220); }, 13000);
+  };
+  if (!new URLSearchParams(location.search).has('manual')) setTimeout(() => window.__startReel(), 600);
+}
+</script>
+</body>
+</html>
