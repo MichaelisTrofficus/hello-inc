@@ -83,6 +83,7 @@ export const runTheCompany = inngest.createFunction(
     await pub("chip-legal", { type: "chip", room: "legal", text: "step.invoke · legal-review" });
     await pause("walk-legal", "3s");
     const legal = await step.invoke("legal-review", { function: legalReview, data: { taskId, task, k } });
+    await pub("legal-retry-off", { type: "retry", agent: "lawyer", on: false }); // clear the RETRY badge once Legal is done
     cost += legal.cost;
     messages += legal.chatter;
     await pub("s-legal-ok", { type: "step", id: "legal", label: "Legal approved (eventually)", code: 'step.invoke("legal-review") · ok on attempt 3', status: "ok" });

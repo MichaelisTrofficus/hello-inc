@@ -109,7 +109,8 @@ export function createOffice(canvas, opts = {}) {
   canvas.height = ROWS * T * S;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
-  const font = opts.font || "'Pixelify Sans', 'Courier New', monospace";
+  // Monospace on purpose: Pixelify Sans renders "C" like "O" at small sizes ("CEO" read as "OEO").
+  const font = opts.font || "'JetBrains Mono', 'Courier New', monospace";
   const theme = { void: '#2a2433', wall: '#4a4058', wallTop: '#6b5f7d', label: '#2a2433', ...(opts.theme || {}) };
 
   // walkable grid
@@ -457,7 +458,7 @@ export function createOffice(canvas, opts = {}) {
   }
 
   function drawNameTag(a) {
-    ctx.font = `${5 * S}px ${font}`;
+    ctx.font = `${4.5 * S}px ${font}`; // monospace is wider than the old pixel font: smaller so clustered names overlap less
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const label = a.name;
     const w = ctx.measureText(label).width + 4 * S;

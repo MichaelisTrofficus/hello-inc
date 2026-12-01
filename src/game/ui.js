@@ -17,7 +17,7 @@ const CSS = `
 .hi-order{display:inline-flex;align-items:center;height:44px;padding:0 14px;background:var(--panel);border:2px solid #3a3f55;font:700 14px 'JetBrains Mono',monospace;color:var(--text)}
 .hi-byok{flex-basis:100%;font:12px 'JetBrains Mono',monospace;color:var(--text)}.hi-byok summary{cursor:pointer;opacity:.8}.hi-byok .hi-input{margin-top:6px;width:360px}.hi-byok small{display:block;margin-top:4px;opacity:.7;max-width:480px}
 .hi-input{height:44px;width:260px;max-width:60vw;padding:0 12px;background:var(--panel);color:var(--text);border:2px solid #3a3f55;font:14px 'JetBrains Mono',monospace}
-.hi-btn{height:44px;padding:0 16px;border:0;font:700 14px 'Pixelify Sans',monospace;cursor:pointer;background:var(--amber);color:#141414;box-shadow:3px 3px 0 #7a5a1c}
+.hi-btn{height:44px;padding:0 16px;border:0;font:700 13px 'JetBrains Mono',monospace;cursor:pointer;background:var(--amber);color:#141414;box-shadow:3px 3px 0 #7a5a1c}
 .hi-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7a5a1c}
 .hi-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .hi-btn.ghost{background:#2a2e40;color:var(--text);box-shadow:3px 3px 0 #0c0d12}

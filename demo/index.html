@@ -123,7 +123,8 @@ function createOffice(canvas, opts = {}) {
   canvas.height = ROWS * T * S;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
-  const font = opts.font || "'Pixelify Sans', 'Courier New', monospace";
+  // Monospace on purpose: Pixelify Sans renders "C" like "O" at small sizes ("CEO" read as "OEO").
+  const font = opts.font || "'JetBrains Mono', 'Courier New', monospace";
   const theme = { void: '#2a2433', wall: '#4a4058', wallTop: '#6b5f7d', label: '#2a2433', ...(opts.theme || {}) };
 
   // walkable grid
@@ -471,7 +472,7 @@ function createOffice(canvas, opts = {}) {
   }
 
   function drawNameTag(a) {
-    ctx.font = `${5 * S}px ${font}`;
+    ctx.font = `${4.5 * S}px ${font}`; // monospace is wider than the old pixel font: smaller so clustered names overlap less
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const label = a.name;
     const w = ctx.measureText(label).width + 4 * S;
@@ -715,7 +716,7 @@ const CSS = `
 .hi-order{display:inline-flex;align-items:center;height:44px;padding:0 14px;background:var(--panel);border:2px solid #3a3f55;font:700 14px 'JetBrains Mono',monospace;color:var(--text)}
 .hi-byok{flex-basis:100%;font:12px 'JetBrains Mono',monospace;color:var(--text)}.hi-byok summary{cursor:pointer;opacity:.8}.hi-byok .hi-input{margin-top:6px;width:360px}.hi-byok small{display:block;margin-top:4px;opacity:.7;max-width:480px}
 .hi-input{height:44px;width:260px;max-width:60vw;padding:0 12px;background:var(--panel);color:var(--text);border:2px solid #3a3f55;font:14px 'JetBrains Mono',monospace}
-.hi-btn{height:44px;padding:0 16px;border:0;font:700 14px 'Pixelify Sans',monospace;cursor:pointer;background:var(--amber);color:#141414;box-shadow:3px 3px 0 #7a5a1c}
+.hi-btn{height:44px;padding:0 16px;border:0;font:700 13px 'JetBrains Mono',monospace;cursor:pointer;background:var(--amber);color:#141414;box-shadow:3px 3px 0 #7a5a1c}
 .hi-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7a5a1c}
 .hi-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .hi-btn.ghost{background:#2a2e40;color:var(--text);box-shadow:3px 3px 0 #0c0d12}
